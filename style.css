@@ -1,14 +1,62 @@
+:root {
+    --bg-gradient: linear-gradient(to right, #6a11cb, #2575fc);
+    --text-color: #ffffff;
+    --container-bg: rgba(255, 255, 255, 0.1);
+    --header-bg: rgba(0, 0, 0, 0.1);
+    --btn-bg: #4CAF50;
+    --btn-hover: #45a049;
+    --btn-text: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.2);
+}
+
+body.light-mode {
+    --bg-gradient: linear-gradient(to right, #fdfbfb, #ebedee);
+    --text-color: #333333;
+    --container-bg: rgba(255, 255, 255, 0.8);
+    --header-bg: rgba(0, 0, 0, 0.05);
+    --btn-bg: #2196f3;
+    --btn-hover: #1976d2;
+    --btn-text: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
 body {
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(to right, #6a11cb, #2575fc);
-    color: white;
+    background: var(--bg-gradient);
+    color: var(--text-color);
     margin: 0;
+    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
 }
 
 header {
-    text-align: center;
-    padding: 20px 0;
-    background-color: rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: var(--header-bg);
+}
+
+.theme-toggle {
+    background: none;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.theme-toggle:hover {
+    background-color: var(--text-color);
+    color: #6a11cb;
+}
+
+body.light-mode .theme-toggle:hover {
+    color: #ffffff;
+    background-color: #2196f3;
+    border-color: #2196f3;
 }
 
 .container {
@@ -16,13 +64,14 @@ header {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: calc(100vh - 100px);
+    min-height: calc(100vh - 80px);
     padding: 20px;
 }
 
 .description {
     margin-bottom: 30px;
     font-size: 1.2rem;
+    text-align: center;
 }
 
 .buttons {
@@ -31,19 +80,25 @@ header {
     margin-bottom: 30px;
 }
 
-button {
+button:not(.theme-toggle) {
     padding: 15px 30px;
     font-size: 1.2rem;
     cursor: pointer;
     border: none;
     border-radius: 5px;
-    background-color: #4CAF50;
-    color: white;
-    transition: background-color 0.3s;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px var(--shadow);
 }
 
-button:hover {
-    background-color: #45a049;
+button:not(.theme-toggle):hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+}
+
+button:not(.theme-toggle):active {
+    transform: translateY(0);
 }
 
 .numbers-container {
